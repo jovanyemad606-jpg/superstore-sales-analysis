@@ -1,39 +1,25 @@
-#Analysis_big_data
+# Superstore Sales Analysis
 
-Exploratory data analysis (EDA) of more than 1 million employee records using Python.
+Exploratory data analysis (EDA) of the Superstore dataset (9,994 rows, 21 columns, orders from 2014 to 2017). The goal is to understand what drives profit and loss.
 
-## What the notebook covers
-- Data inspection: shape, missing values and duplicates
-- Employee status by department
-- Active employees by department
-- Average performance rating by department
-- Headcount and average salary by department
-- Employees by country (world map)
-- Hiring trends by year and month
+## What I did
+- Cleaned the data: removed duplicated order–product rows, converted date columns and cleaned text columns
+- Created new features: `shipping_days`, `order_years`, `cost` and `discount_amount`
+- Checked outliers with box plots
+- Analyzed profit by sub-category, state, year and discount level
+- Built interactive charts with Plotly
 
-## Key insights
-- About 70% of employees are Active, 20% Resigned, 5% Retired and 5% Terminated.
-- IT is the largest department and has the highest average salary (about 1.13M INR).
-- The average performance rating is about 3.0 in all departments.
-- Hiring peaked from 2021 to 2024 (about 105K hires per year).
+## Key findings
+- Every discount level of 30% or more has a negative total profit.
+- The 10 biggest losses have an average discount of 67%, compared with 2% for the 10 most profitable rows.
+- Binders, Tables and Machines have the largest losses.
 
 ## Tools
-Python, Pandas, Matplotlib, Seaborn, Plotly, Jupyter Notebook
+Python, pandas, NumPy, Plotly, statsmodels, Jupyter Notebook
 
 ## How to run
-1. Clone the repository.
-2. Install the libraries:
-   ```bash
-   pip install pandas matplotlib seaborn plotly jinja2 notebook
-   ```
-3. Get the dataset (`HR.csv`) and update its path in the notebook.
-4. Open `HR_Analysis.ipynb` and run all cells.
-
-## Data notes
-- The dataset is not included in this repository.
-- The data appears to be synthetic.
-- It has exactly 1,048,575 rows (Excel's row limit), so it may be truncated.
-
-## Author
-**Jovany Emad**
-[GitHub](https://github.com/jovanyemad606-jpg) · [LinkedIn](https://linkedin.com/in/jovany-emad-6538b03b2)
+```bash
+pip install pandas numpy matplotlib plotly seaborn dash folium statsmodels notebook
+jupyter notebook project.ipynb
+```
+Put `SUperstore.csv` in the same folder as the notebook.
